@@ -1,0 +1,2 @@
+# browsernotes-extension
+notes
