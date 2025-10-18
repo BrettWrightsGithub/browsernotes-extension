@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser Notes</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main id="app" class="app">
+      <header class="app__header">
+        <h1 class="app__title">Browser Notes</h1>
+        <p id="domainLabel" class="app__domain">Loading current domain…</p>
+      </header>
+
+      <section class="notes" aria-live="polite">
+        <h2 class="notes__heading">Notes</h2>
+        <ul id="notesList" class="notes__list" role="list"></ul>
+        <p id="emptyState" class="notes__empty" hidden>
+          No notes for this domain yet. Create your first note below.
+        </p>
+      </section>
+
+      <section class="composer">
+        <h2 class="composer__heading">Add a note</h2>
+        <form id="noteForm" class="composer__form">
+          <label class="composer__label" for="noteTitle">Title</label>
+          <input
+            id="noteTitle"
+            class="composer__input"
+            type="text"
+            name="title"
+            placeholder="e.g. Signup flow issues"
+            autocomplete="off"
+            required
+          />
+
+          <label class="composer__label" for="noteContent">Details</label>
+          <textarea
+            id="noteContent"
+            class="composer__textarea"
+            name="content"
+            placeholder="Capture your thoughts about this site"
+            rows="4"
+            required
+          ></textarea>
+
+          <div class="composer__actions">
+            <button id="saveNote" class="button" type="submit">Save note</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <template id="noteTemplate">
+      <li class="note" data-note-id="">
+        <details class="note__details">
+          <summary class="note__summary"></summary>
+          <div class="note__content"></div>
+          <footer class="note__footer">
+            <time class="note__timestamp" datetime=""></time>
+            <button type="button" class="note__delete" aria-label="Delete note">Delete</button>
+          </footer>
+        </details>
+      </li>
+    </template>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

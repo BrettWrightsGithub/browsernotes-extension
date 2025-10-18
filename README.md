@@ -1,55 +1,52 @@
-# Browser Notes Extension Plan
+# Browser Notes
 
-## Goal
-Create a Chrome browser extension that lets users capture and organize notes locally, grouped by website domain. Each domain acts as a folder containing named notes that expand to reveal their contents.
+Browser Notes is a lightweight Chrome extension that keeps quick notes scoped to the domain of the page you are currently visitin
+g. Every domain acts like a folder, and each note has a title that expands to reveal its details. All information is stored local
+ly using Chrome's `storage.local` API—no accounts or external services required.
 
-## Core Functionality
-- Detect the current tab's domain and use it as the container for notes.
-- Allow users to add, edit, and delete notes associated with the active domain.
-- Display a list of note titles; clicking a title expands the full note.
-- Persist notes using Chrome's `storage.local` API so everything remains on the user's machine.
-- Provide search and sorting capabilities within the domain's notes for quick access.
-- Offer basic rich-text support (Markdown or limited formatting) for better readability.
+## Features
 
-## User Experience
-- Clean, minimal popup UI with a domain selector and note list.
-- Dedicated options page for managing settings (e.g., default sort order, autosave interval).
-- Inline validation and autosave while typing to prevent data loss.
-- Keyboard shortcuts to create a new note and focus the note editor.
+- Detects the active tab's domain automatically and loads the notes associated with it.
+- Clean popup interface with collapsible notes that show their contents on demand.
+- Create and delete notes quickly with simple text inputs.
+- Stores all data locally in your browser profile.
+- Handles non-standard pages (such as Chrome Web Store, extensions, or internal pages) gracefully by explaining that notes are un
+available.
 
-## Technical Architecture
-1. **Manifest**: Use Manifest V3 with popup UI, background service worker, and optional content script.
-2. **Popup UI**: Built with lightweight framework (e.g., vanilla JS + lit-html or React if justified). Displays current domain's notes and allows CRUD operations.
-3. **Background/Service Worker**: Listens for tab changes, maintains cached domain info, handles context menu entries (e.g., "Add note for this page").
-4. **Content Script (optional)**: Enables page selection-to-note functionality and future enhancements.
-5. **Storage Layer**: Wrapper around `chrome.storage.local` with schema `{ [domain: string]: { notes: Note[] } }` where `Note` includes id, title, body, timestamps, and optional URL metadata.
-6. **Sync & Backup**: Provide export/import of notes as JSON for manual backups.
+## Getting Started
 
-## Key Components & Tasks
-- **Data Model**: Define TypeScript interfaces for DomainNotes and Note. Implement helper functions for CRUD, sorting, and filtering.
-- **Popup Interface**: Layout with sidebar of note titles and main editor pane. Implement collapsible list items or accordion behavior.
-- **Note Editor**: Textarea or lightweight Markdown editor with autosave debounce and preview toggle.
-- **Domain Detection**: Use `chrome.tabs` APIs to determine the active tab's domain and update UI reactively.
-- **Context Menu Integration**: Optional feature to capture highlighted text into a new note entry.
-- **Settings Page**: Manage preferences stored locally (sorting, default editor mode, optional keyboard shortcuts toggle).
+1. Clone or download this repository.
+2. Open Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** using the toggle in the top-right corner.
+4. Click **Load unpacked** and choose the folder that contains this project.
+5. Pin the extension from the toolbar to access it easily.
 
-## Security & Privacy Considerations
-- All data stays in `chrome.storage.local`; communicate clearly in UI.
-- Request minimal permissions (`tabs`, `storage`, maybe `contextMenus`).
-- Avoid loading remote resources; bundle assets locally.
+Once loaded, open any website and click the Browser Notes icon. The popup will show the domain, any existing notes, and the form t
+o create a new one.
 
-## Milestones
-1. **MVP (Week 1)**: Manifest, popup with domain detection, basic CRUD, local storage persistence.
-2. **Enhancements (Week 2)**: Note search, sorting, context menu quick capture.
-3. **Polish (Week 3)**: Options page, keyboard shortcuts, styling refinements, documentation.
+## Usage Tips
 
-## Testing & Distribution
-- Manual testing across common domains and edge cases (subdomains, localhost).
-- Write unit tests for storage helpers (using Jest with ts-jest if TypeScript).
-- Use Chrome Extension Developer Mode for iterative testing.
-- Prepare Chrome Web Store assets: icons, promo images, detailed description.
+- Notes are saved per domain, not per individual page. Visiting different paths on the same site shows the same collection of not
+es.
+- Clicking a note title expands it to reveal the full content and the last updated timestamp.
+- Use the **Delete** button inside an expanded note to remove it.
+- Data is stored locally; removing the extension or clearing Chrome's site data can delete your notes. Use Chrome's developer tools to export storage data if you need a manual backup.
 
-## Documentation
-- README with usage instructions and screenshots.
-- User onboarding tooltip within popup for first run.
+## Project Structure
 
+```
+.
+├── manifest.json   # Chrome extension manifest (MV3)
+├── popup.css       # Styles for the popup UI
+├── popup.html      # Popup markup loaded by the browser action
+└── popup.js        # Popup logic for rendering and persisting notes
+```
+
+## Roadmap
+
+- Editing existing notes.
+- Domain-wide search and filtering.
+- Import/export helpers for backups.
+- Optional keyboard shortcuts for quicker note capture.
+
+Contributions and suggestions are welcome—feel free to open an issue or pull request.
