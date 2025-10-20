@@ -1,0 +1,234 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  --surface: rgb(249 250 251);
+  --surface-alt: rgb(236 239 241);
+  --border: rgb(208 213 221);
+  --border-strong: rgb(148 163 184);
+  --text: rgb(15 23 42);
+  --text-muted: rgb(71 85 105);
+  --accent: rgb(79 70 229);
+  --accent-hover: rgb(67 56 202);
+  --danger: rgb(220 38 38);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: rgb(31 41 55);
+    --surface-alt: rgb(55 65 81);
+    --border: rgb(71 85 105);
+    --border-strong: rgb(100 116 139);
+    --text: rgb(226 232 240);
+    --text-muted: rgb(148 163 184);
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  max-width: 420px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.app__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.app__domain {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.notes__heading,
+.composer__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.notes__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.notes__empty {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.note {
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  .note {
+    background: var(--surface-alt);
+    box-shadow: none;
+  }
+}
+
+.note__details {
+  padding: 0.75rem 1rem;
+}
+
+.note__summary {
+  cursor: pointer;
+  font-weight: 600;
+  outline: none;
+}
+
+.note__summary::-webkit-details-marker {
+  display: none;
+}
+
+.note__summary::after {
+  content: "";
+  float: right;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  margin-top: 0.4rem;
+}
+
+.note__details[open] .note__summary::after {
+  transform: rotate(-135deg);
+  margin-top: 0.6rem;
+}
+
+.note__content {
+  margin-top: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-muted);
+}
+
+.note__footer {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.note__delete {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.note__delete:hover,
+.note__delete:focus-visible {
+  background: rgb(220 38 38 / 0.1);
+}
+
+.composer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.composer__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.composer__input,
+.composer__textarea {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .composer__input,
+  .composer__textarea {
+    background: var(--surface-alt);
+  }
+}
+
+.composer__input:focus-visible,
+.composer__textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.composer__textarea {
+  resize: vertical;
+}
+
+.composer__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--accent-hover);
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
